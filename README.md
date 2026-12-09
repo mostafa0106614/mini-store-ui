@@ -1,17 +1,67 @@
-# test1
+# 🛍️ Mini Store UI
 
-A new Flutter project.
+A Flutter practice project focused on building a modern and clean e-commerce user interface.
 
-## Getting Started
+## 📱 About The Project
 
-This project is a starting point for a Flutter application.
+Mini Store UI is a personal learning project built with Flutter.  
+The goal is to practice Flutter UI development, improve widget composition, and build reusable components.
 
-A few resources to get you started if this is your first Flutter project:
+## ✨ Current Features
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- Search bar UI.
+- Horizontal categories section.
+- Reusable category cards.
+- Clean and simple layout.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🛠️ Built With
+
+- Flutter
+- Dart
+- Material Design
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Flutter SDK
+- Dart SDK
+- An IDE such as VS Code or Android Studio
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone git@github.com:mostafa0106614/mini-store-ui.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd mini-store-ui
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   flutter pub get
+   ```
+
+4. Run the application:
+
+   ```bash
+   flutter run
+   ```
+
+## 📌 Project Status
+
+🚧 Currently under development.
+
+New UI components and features will be added as I continue learning Flutter.
+
+## 👨‍💻 Author
+
+**Mostafa Saad**
+
+- GitHub: [mostafa0106614](https://github.com/mostafa0106614)
