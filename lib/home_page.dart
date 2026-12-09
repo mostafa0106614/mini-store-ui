@@ -7,15 +7,54 @@ class HomePage extends StatefulWidget {
 }
 
 class HomePageState extends State<HomePage> {
- List<IconData> categoryIcons = [Icons.laptop , Icons.phone_android , Icons.electric_bike , Icons.card_giftcard];
- List<String> categoryNames = ["Laptops" , "Phones" , "Electric Bikes" , "Gifts"];
+  List<IconData> categoryIcons = [
+    Icons.laptop,
+    Icons.phone_android,
+    Icons.electric_bike,
+    Icons.card_giftcard,
+  ];
+  List<String> categoryNames = ["Laptops", "Phones", "Electric Bikes", "Gifts"];
+
+  List<Map<String, dynamic>> product = [
+    {
+      "name": "ProBook 15",
+      "description": "Powerful laptop with 15-inch display",
+      "price": "24,999 EGP",
+      "imageUrl" : "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+
+    },
+    {
+      "name": "Galaxy Smartphone",
+      "description":
+          "Modern smartphone with a stunning display and excellent camera",
+      "price": "12,499 EGP",
+      "imageUrl" : "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500"
+    },
+    {
+      "name": "Urban E-Bike",
+      "description":
+          "Comfortable electric bike for daily commuting and city rides",
+      "price": "18,999 EGP",
+      "imageUrl" : "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+    },
+    {
+      "name": "Premium Gift Box",
+      "description": "Elegant gift box, perfect for special occasions",
+      "price": "799 EGP",
+      "imageUrl" : "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=500"
+    },
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: ListView(
-          children: [_buildSearchBar(), _buildCategoriesSection(),],
+          children: [
+            _buildSearchBar(),
+            _buildCategoriesSection(),
+            _buildBestSellingSection(),
+          ],
         ),
       ),
     );
@@ -50,45 +89,138 @@ class HomePageState extends State<HomePage> {
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         SizedBox(
-          height: 130,
+          height: 110,
           child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: categoryNames.length,
-              itemBuilder:(context , index){
-               return Padding(
-                 padding: const EdgeInsets.only(right: 5),
-                 child: _buildCategoriesCards(categoryIcons[index], categoryNames[index]),
-               );
-              }),
+            scrollDirection: Axis.horizontal,
+            itemCount: categoryNames.length,
+            itemBuilder: (context, index) {
+              return Padding(
+                padding: const EdgeInsets.only(right: 5),
+                child: _buildCategoriesCards(
+                  categoryIcons[index],
+                  categoryNames[index],
+                ),
+              );
+            },
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildCategoriesCards(IconData icon , String categoryName) {
-    return SizedBox(
-      child: Card(
-
-        color: Colors.white,
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                height: 80,
-                width: 80,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.grey[200],
-                ),
-                child: Icon(icon , size: 60,),
+  Widget _buildCategoriesCards(IconData icon, String categoryName) {
+    return Card(
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              height: 55,
+              width: 55,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.grey[200],
               ),
+              child: Icon(icon, size: 40),
+            ),
+            Text(categoryName, style: TextStyle(fontSize: 16)),
+          ],
+        ),
+      ),
+    );
+  }
 
-              Text(categoryName , style: TextStyle(fontSize: 18),)
+  Widget _buildBestSellingSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "Best Selling",
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
+        SizedBox(
+          height: 300,
 
-            ],
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: product.length,
+            itemBuilder: (context, index) {
+              return Padding(
+                padding: const EdgeInsets.only(right: 5),
+                child: _buildBestSellingCard(
+                  product[index]["name"],
+                  product[index]["description"],
+                  product[index]["price"],
+                  product[index]["imageUrl"],
+                ),
+              );
+            },
           ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBestSellingCard(
+    String productName,
+    String productDescription,
+    String productPrice,
+    String productImage,
+  ) {
+    return SizedBox(
+      width: 170,
+      height: 300,
+      child: Card(
+        color: Colors.white,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            Container(
+              height: 160,
+              width: 170,
+              alignment: Alignment.center,
+
+              child: Image.network(
+                productImage,
+                fit: BoxFit.cover,
+                width: 170,
+                height: 160,
+                alignment: Alignment.topCenter,
+              ),
+            ),
+            SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Text(productName, style: TextStyle(fontSize: 16)),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Text(
+                productDescription,
+                style: TextStyle(fontSize: 10, color: Colors.grey),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            SizedBox(height: 10),
+            Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Text(
+                productPrice,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.orange,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
