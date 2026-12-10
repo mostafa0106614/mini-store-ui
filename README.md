@@ -1,67 +1,64 @@
-# 🛍️ Mini Store UI
+# Mini Store UI 🛍️
 
-A Flutter practice project focused on building a modern and clean e-commerce user interface.
+A Flutter practice project focused on designing and building a Mini Store application interface.
 
-## 📱 About The Project
+## 📌 About
 
-Mini Store UI is a personal learning project built with Flutter.  
-The goal is to practice Flutter UI development, improve widget composition, and build reusable components.
+Mini Store UI is a training project created to practice Flutter UI development and improve front-end design skills.
 
-## ✨ Current Features
+**This project is for UI design practice only.** It focuses on building screens, arranging widgets, and implementing navigation between pages. It does not include a real backend, database, or actual purchasing functionality.
 
-- Search bar UI.
-- Horizontal categories section.
-- Reusable category cards.
-- Clean and simple layout.
+## ✨ Features
+
+- Home page with a search bar.
+- Product categories section.
+- Best-selling products section.
+- Product details page.
+- Navigation from home products to their details pages.
+- Product image slider with page indicators.
+- Automatic image sliding.
+- Clean and simple user interface.
 
 ## 🛠️ Built With
 
 - Flutter
 - Dart
 - Material Design
+- VS Code
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
-- Flutter SDK
-- Dart SDK
-- An IDE such as VS Code or Android Studio
-
-### Installation
+To run this project locally:
 
 1. Clone the repository:
-
    ```bash
    git clone git@github.com:mostafa0106614/mini-store-ui.git
    ```
 
 2. Navigate to the project directory:
-
    ```bash
    cd mini-store-ui
    ```
 
-3. Install dependencies:
-
+3. Get the dependencies:
    ```bash
    flutter pub get
    ```
 
 4. Run the application:
-
    ```bash
    flutter run
    ```
 
-## 📌 Project Status
+## 📚 Project Purpose
 
-🚧 Currently under development.
+The main goal of this project is to:
 
-New UI components and features will be added as I continue learning Flutter.
+- Practice Flutter widgets and layouts.
+- Improve UI design skills.
+- Understand page navigation.
+- Gain practical experience building application interfaces.
 
 ## 👨‍💻 Author
 
-**Mostafa Saad**
-
-- GitHub: [mostafa0106614](https://github.com/mostafa0106614)
+Mostafa Saad
