@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:test1/product_details.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -18,7 +19,7 @@ class HomePageState extends State<HomePage> {
   List<Map<String, dynamic>> product = [
     {
       "name": "ProBook 15",
-      "description": "Powerful laptop with 15-inch display",
+      "description": "Powerful laptop with 15-inch display.",
       "price": "24,999 EGP",
       "imageUrl":
           "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
@@ -26,22 +27,22 @@ class HomePageState extends State<HomePage> {
     {
       "name": "Galaxy Smartphone",
       "description":
-          "Modern smartphone with a stunning display and excellent camera",
+          "Modern smartphone with a stunning display and excellent camera.",
       "price": "12,499 EGP",
-      "imageUrl":
-          "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500",
-    },
-    {
-      "name": "Urban E-Bike",
-      "description":
-          "Comfortable electric bike for daily commuting and city rides",
-      "price": "18,999 EGP",
       "imageUrl":
           "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
     },
     {
+      "name": "Urban E-Bike",
+      "description":
+          "Comfortable electric bike for daily commuting and city rides.",
+      "price": "18,999 EGP",
+      "imageUrl":
+          "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500",
+    },
+    {
       "name": "Premium Gift Box",
-      "description": "Elegant gift box, perfect for special occasions",
+      "description": "Elegant gift box, perfect for special occasions.",
       "price": "799 EGP",
       "imageUrl":
           "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=500",
@@ -49,16 +50,19 @@ class HomePageState extends State<HomePage> {
   ];
   @override
   Widget build(BuildContext context) {
-    Widget emptySpace = SizedBox(height: 15,);
+    Widget emptySpace = SizedBox(height: 15);
     return Scaffold(
       bottomNavigationBar: BottomNavigationBar(
         selectedItemColor: Colors.orange,
         unselectedItemColor: Colors.grey,
         iconSize: 40,
         items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home) , label: "."),
-          BottomNavigationBarItem(icon: Icon(Icons.shopping_bag) , label: "."),
-          BottomNavigationBarItem(icon: Icon(Icons.person_2_outlined) , label: "."),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "."),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_bag), label: "."),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_2_outlined),
+            label: ".",
+          ),
         ],
       ),
       body: Container(
@@ -157,6 +161,7 @@ class HomePageState extends State<HomePage> {
           "Best Selling",
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
+
         SizedBox(
           height: 300,
 
@@ -186,57 +191,71 @@ class HomePageState extends State<HomePage> {
     String productPrice,
     String productImage,
   ) {
-    return SizedBox(
-      width: 170,
-      height: 300,
-      child: Card(
-        color: Colors.white,
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Container(
-              height: 160,
-              width: 170,
-              alignment: Alignment.center,
-
-              child: Image.network(
-                productImage,
-                fit: BoxFit.cover,
-                width: 170,
+    return InkWell(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => ProductDetails(
+              productName: productName,
+              productPrice: productPrice,
+              productDescription: productDescription,
+            ),
+          ),
+        );
+      },
+      child: SizedBox(
+        width: 170,
+        height: 300,
+        child: Card(
+          color: Colors.white,
+          clipBehavior: Clip.antiAlias,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
                 height: 160,
-                alignment: Alignment.topCenter,
-              ),
-            ),
-            SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.all(5.0),
-              child: Text(productName, style: TextStyle(fontSize: 16)),
-            ),
+                width: 170,
+                alignment: Alignment.center,
 
-            Padding(
-              padding: const EdgeInsets.all(5.0),
-              child: Text(
-                productDescription,
-                style: TextStyle(fontSize: 10, color: Colors.grey),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-            SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.all(5.0),
-              child: Text(
-                productPrice,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.orange,
+                child: Image.network(
+                  productImage,
+                  fit: BoxFit.cover,
+                  width: 170,
+                  height: 160,
+                  alignment: Alignment.topCenter,
                 ),
               ),
-            ),
-          ],
+              SizedBox(height: 10),
+              Padding(
+                padding: const EdgeInsets.all(5.0),
+                child: Text(productName, style: TextStyle(fontSize: 16)),
+              ),
+
+              Padding(
+                padding: const EdgeInsets.all(5.0),
+                child: Text(
+                  productDescription,
+                  style: TextStyle(fontSize: 10, color: Colors.grey),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              SizedBox(height: 10),
+              Padding(
+                padding: const EdgeInsets.all(5.0),
+                child: Text(
+                  productPrice,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.orange,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
