@@ -20,39 +20,55 @@ class HomePageState extends State<HomePage> {
       "name": "ProBook 15",
       "description": "Powerful laptop with 15-inch display",
       "price": "24,999 EGP",
-      "imageUrl" : "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
-
+      "imageUrl":
+          "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
     },
     {
       "name": "Galaxy Smartphone",
       "description":
           "Modern smartphone with a stunning display and excellent camera",
       "price": "12,499 EGP",
-      "imageUrl" : "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500"
+      "imageUrl":
+          "https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=500",
     },
     {
       "name": "Urban E-Bike",
       "description":
           "Comfortable electric bike for daily commuting and city rides",
       "price": "18,999 EGP",
-      "imageUrl" : "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+      "imageUrl":
+          "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
     },
     {
       "name": "Premium Gift Box",
       "description": "Elegant gift box, perfect for special occasions",
       "price": "799 EGP",
-      "imageUrl" : "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=500"
+      "imageUrl":
+          "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=500",
     },
   ];
   @override
   Widget build(BuildContext context) {
+    Widget emptySpace = SizedBox(height: 15,);
     return Scaffold(
+      bottomNavigationBar: BottomNavigationBar(
+        selectedItemColor: Colors.orange,
+        unselectedItemColor: Colors.grey,
+        iconSize: 40,
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.home) , label: "."),
+          BottomNavigationBarItem(icon: Icon(Icons.shopping_bag) , label: "."),
+          BottomNavigationBarItem(icon: Icon(Icons.person_2_outlined) , label: "."),
+        ],
+      ),
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
         child: ListView(
           children: [
             _buildSearchBar(),
+            emptySpace,
             _buildCategoriesSection(),
+            emptySpace,
             _buildBestSellingSection(),
           ],
         ),
@@ -89,7 +105,7 @@ class HomePageState extends State<HomePage> {
           style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         SizedBox(
-          height: 110,
+          height: 125,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: categoryNames.length,
@@ -117,14 +133,14 @@ class HomePageState extends State<HomePage> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
-              height: 55,
-              width: 55,
+              height: 65,
+              width: 65,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.grey[200],
               ),
-              child: Icon(icon, size: 40),
+              child: Icon(icon, size: 50),
             ),
             Text(categoryName, style: TextStyle(fontSize: 16)),
           ],
