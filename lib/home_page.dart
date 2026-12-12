@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:test1/product_details.dart';
-
+import 'package:test1/services/product_service.dart';
+import 'package:test1/models/product.dart';
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -8,6 +9,17 @@ class HomePage extends StatefulWidget {
 }
 
 class HomePageState extends State<HomePage> {
+
+
+  List<Product> products = [];
+  bool isLoading = true;
+  String? errorMessage;
+  @override
+  void initState() {
+    super.initState();
+    loadProducts();
+
+  }
   List<IconData> categoryIcons = [
     Icons.laptop,
     Icons.phone_android,
@@ -78,6 +90,25 @@ class HomePageState extends State<HomePage> {
         ),
       ),
     );
+  }
+
+
+  Future<void> loadProducts() async{
+    try{
+      var result = await ProductService().getProducts();
+      setState(() {
+        products = result;
+        isLoading = false;
+      });
+    }
+    catch (e){
+      setState(() {
+        errorMessage = e.toString();
+        isLoading = false;
+
+      });
+    }
+
   }
 
   Widget _buildSearchBar() {
